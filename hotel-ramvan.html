@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Ramvan – Luxury Stay, Mauranipur</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --dark: #0e0c08;
+    --dark2: #1a1610;
+    --cream: #f5f0e8;
+    --text-muted: #a89a7a;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 24px 48px;
+    background: linear-gradient(to bottom, rgba(14,12,8,0.95), transparent);
+    backdrop-filter: blur(4px);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 300; letter-spacing: 0.12em;
+    color: var(--gold);
+  }
+  .nav-logo span { font-style: italic; color: var(--cream); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: var(--cream); text-decoration: none;
+    font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
+    opacity: 0.8; transition: opacity 0.3s, color 0.3s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+  .nav-cta {
+    background: transparent; border: 1px solid var(--gold);
+    color: var(--gold); padding: 10px 28px;
+    font-family: 'Jost', sans-serif; font-size: 0.72rem;
+    letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer;
+    transition: all 0.3s;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--dark); }
+
+  /* ── HERO ── */
+  .hero {
+    height: 100vh; position: relative;
+    display: flex; align-items: flex-end;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(14,12,8,0.3) 0%, rgba(14,12,8,0.1) 40%, rgba(14,12,8,0.7) 80%, rgba(14,12,8,1) 100%),
+      url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1600&q=80') center/cover no-repeat;
+    transform: scale(1.05);
+    animation: heroZoom 8s ease forwards;
+  }
+  @keyframes heroZoom { to { transform: scale(1); } }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 80px 80px;
+    animation: heroFade 1.2s ease 0.4s both;
+  }
+  @keyframes heroFade { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+  .hero-tag {
+    font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-tag::before { content: ''; display: block; width: 40px; height: 1px; background: var(--gold); }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 300; line-height: 1.0;
+    color: var(--white); margin-bottom: 8px;
+  }
+  .hero-title em { font-style: italic; color: var(--gold-light); }
+
+  .hero-sub {
+    font-size: 0.85rem; letter-spacing: 0.1em; color: var(--text-muted);
+    margin-bottom: 40px;
+  }
+
+  .hero-rating {
+    display: flex; align-items: center; gap: 14px; margin-bottom: 40px;
+  }
+  .stars { color: var(--gold); font-size: 1rem; letter-spacing: 2px; }
+  .rating-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; color: var(--white);
+  }
+  .rating-count { color: var(--text-muted); font-size: 0.78rem; }
+
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--dark);
+    border: none; padding: 16px 40px;
+    font-family: 'Jost', sans-serif; font-size: 0.75rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--cream);
+    border: 1px solid rgba(245,240,232,0.4); padding: 16px 40px;
+    font-family: 'Jost', sans-serif; font-size: 0.75rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── BOOKING BAR ── */
+  .booking-bar {
+    background: var(--dark2); border-top: 1px solid rgba(201,168,76,0.2);
+    padding: 32px 80px;
+    display: flex; align-items: center; gap: 0; flex-wrap: wrap;
+  }
+  .bfield {
+    flex: 1; min-width: 160px;
+    padding: 0 32px; border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .bfield:last-of-type { border-right: none; }
+  .bfield label {
+    display: block; font-size: 0.62rem;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 6px;
+  }
+  .bfield input, .bfield select {
+    background: none; border: none; outline: none;
+    color: var(--cream); font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; width: 100%;
+  }
+  .bfield input::placeholder { color: var(--text-muted); }
+  .btn-book {
+    background: var(--gold); border: none;
+    color: var(--dark); padding: 20px 48px;
+    font-family: 'Jost', sans-serif; font-size: 0.75rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s; white-space: nowrap;
+    margin-left: 32px;
+  }
+  .btn-book:hover { background: var(--gold-light); }
+
+  /* ── SECTION BASE ── */
+  section { padding: 100px 80px; }
+  .section-tag {
+    font-size: 0.66rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-tag::before { content: ''; display: block; width: 32px; height: 1px; background: var(--gold); }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300;
+    line-height: 1.15; color: var(--white); margin-bottom: 24px;
+  }
+  .section-title em { font-style: italic; color: var(--gold-light); }
+  .section-desc {
+    color: var(--text-muted); font-size: 0.9rem;
+    line-height: 1.9; max-width: 540px;
+  }
+
+  /* ── ABOUT ── */
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .about-images {
+    position: relative; height: 500px;
+  }
+  .about-img1 {
+    position: absolute; top: 0; left: 0;
+    width: 68%; height: 80%;
+    background: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80') center/cover;
+  }
+  .about-img2 {
+    position: absolute; bottom: 0; right: 0;
+    width: 55%; height: 60%;
+    background: url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600&q=80') center/cover;
+    border: 4px solid var(--dark);
+  }
+  .about-badge {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 90px; height: 90px; background: var(--gold);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    z-index: 2;
+  }
+  .about-badge span:first-child {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; color: var(--dark); font-weight: 600; line-height: 1;
+  }
+  .about-badge span:last-child {
+    font-size: 0.5rem; letter-spacing: 0.15em; color: var(--dark); text-transform: uppercase;
+  }
+  .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 40px; }
+  .stat { border-left: 1px solid rgba(201,168,76,0.3); padding-left: 20px; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; color: var(--gold); line-height: 1;
+  }
+  .stat-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); margin-top: 4px; }
+
+  /* ── ROOMS ── */
+  .rooms-section { background: var(--dark2); }
+  .rooms-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; }
+  .rooms-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; }
+  .room-card { position: relative; overflow: hidden; cursor: pointer; }
+  .room-card:first-child { grid-column: span 2; }
+  .room-img {
+    width: 100%; aspect-ratio: 4/3;
+    object-fit: cover; display: block;
+    transition: transform 0.6s ease;
+    background-size: cover; background-position: center;
+  }
+  .room-card:first-child .room-img { aspect-ratio: 16/9; }
+  .room-card:hover .room-img { transform: scale(1.06); }
+  .room-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(14,12,8,0.9) 0%, transparent 50%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 28px;
+  }
+  .room-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 300; color: var(--white);
+  }
+  .room-price { color: var(--gold); font-size: 0.82rem; margin-top: 4px; }
+  .room-guests { color: var(--text-muted); font-size: 0.72rem; letter-spacing: 0.1em; margin-top: 2px; }
+  .room-tag-badge {
+    position: absolute; top: 20px; left: 20px;
+    background: var(--gold); color: var(--dark);
+    font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 5px 12px;
+  }
+
+  /* ── AMENITIES ── */
+  .amenities-section { }
+  .amenities-inner { display: grid; grid-template-columns: 1fr 1.6fr; gap: 80px; align-items: start; }
+  .amenities-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 16px; }
+  .amenity-card {
+    background: var(--dark2); padding: 32px 28px;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s;
+  }
+  .amenity-card:hover { border-color: var(--gold); }
+  .amenity-icon { font-size: 1.8rem; margin-bottom: 12px; }
+  .amenity-name { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cream); }
+  .amenity-desc { font-size: 0.76rem; color: var(--text-muted); margin-top: 6px; line-height: 1.6; }
+  .amenities-img {
+    width: 100%; height: 420px;
+    background: url('https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?w=800&q=80') center/cover;
+  }
+  .amenities-caption {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 1.2rem;
+    color: var(--text-muted); margin-top: 20px; line-height: 1.5;
+  }
+
+  /* ── REVIEWS ── */
+  .reviews-section { background: var(--dark2); }
+  .reviews-header { margin-bottom: 60px; }
+  .rating-big {
+    display: flex; align-items: flex-end; gap: 24px; margin-top: 20px;
+  }
+  .rating-big-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 6rem; line-height: 1; color: var(--gold);
+  }
+  .rating-big-info { padding-bottom: 12px; }
+  .rating-big-stars { color: var(--gold); font-size: 1.2rem; letter-spacing: 3px; }
+  .rating-big-count { color: var(--text-muted); font-size: 0.78rem; margin-top: 4px; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; margin-top: 40px; }
+  .review-card { background: rgba(255,255,255,0.03); padding: 32px; border-top: 1px solid rgba(201,168,76,0.15); }
+  .review-stars { color: var(--gold); font-size: 0.8rem; margin-bottom: 14px; }
+  .review-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 1.05rem; line-height: 1.7;
+    color: var(--cream); margin-bottom: 20px;
+  }
+  .review-author { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); }
+
+  /* ── LOCATION ── */
+  .location-section { }
+  .location-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .location-map {
+    height: 360px; background: #1a1610;
+    border: 1px solid rgba(201,168,76,0.2);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .map-pin {
+    font-size: 3rem; position: relative; z-index: 2;
+    animation: pinPulse 2s infinite;
+  }
+  @keyframes pinPulse {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .map-ripple {
+    position: absolute; width: 120px; height: 120px;
+    border-radius: 50%; border: 2px solid rgba(201,168,76,0.3);
+    animation: ripple 2s infinite;
+  }
+  .map-ripple:nth-child(2) { animation-delay: 0.7s; }
+  .map-ripple:nth-child(3) { animation-delay: 1.4s; }
+  @keyframes ripple {
+    0% { transform: scale(0.5); opacity: 1; }
+    100% { transform: scale(2.5); opacity: 0; }
+  }
+  .nearby-list { margin-top: 32px; }
+  .nearby-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .nearby-name { font-size: 0.85rem; color: var(--cream); }
+  .nearby-dist { font-size: 0.72rem; color: var(--gold); }
+
+  /* ── PRICING ── */
+  .pricing-section { background: var(--dark2); }
+  .pricing-cards { display: grid; grid-template-columns: repeat(2,1fr); gap: 2px; margin-top: 50px; }
+  .price-card { background: rgba(255,255,255,0.02); padding: 48px 40px; position: relative; overflow: hidden; }
+  .price-card.featured {
+    background: linear-gradient(135deg, rgba(201,168,76,0.12), rgba(201,168,76,0.04));
+    border: 1px solid rgba(201,168,76,0.3);
+  }
+  .featured-badge {
+    position: absolute; top: 20px; right: 20px;
+    background: var(--gold); color: var(--dark);
+    font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 5px 14px;
+  }
+  .price-room { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); }
+  .price-amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem; color: var(--gold); line-height: 1; margin: 12px 0 4px;
+  }
+  .price-per { font-size: 0.72rem; color: var(--text-muted); }
+  .price-features { margin-top: 28px; list-style: none; }
+  .price-features li {
+    padding: 8px 0; font-size: 0.82rem; color: var(--cream);
+    display: flex; align-items: center; gap: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .price-features li::before { content: '✦'; color: var(--gold); font-size: 0.5rem; }
+  .price-btn {
+    margin-top: 32px; width: 100%;
+    background: var(--gold); border: none; color: var(--dark);
+    padding: 16px; font-family: 'Jost', sans-serif;
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s;
+  }
+  .price-btn:hover { background: var(--gold-light); }
+  .price-btn.outline {
+    background: transparent; color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.4);
+  }
+  .price-btn.outline:hover { background: rgba(201,168,76,0.1); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark); border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 60px 80px 40px;
+  }
+  .footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 48px; }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 300; color: var(--gold);
+  }
+  .footer-logo em { font-style: italic; color: var(--cream); }
+  .footer-tagline { color: var(--text-muted); font-size: 0.8rem; line-height: 1.7; margin-top: 14px; }
+  .footer-heading { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 10px; }
+  .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 0.82rem; transition: color 0.3s; }
+  .footer-links a:hover { color: var(--cream); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06); padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-copy { font-size: 0.72rem; color: var(--text-muted); }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    section { padding: 70px 24px; }
+    .hero-content { padding: 0 24px 60px; }
+    .booking-bar { padding: 24px; flex-direction: column; }
+    .bfield { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); padding: 16px 0; }
+    .btn-book { margin-left: 0; width: 100%; }
+    .about, .location-inner, .amenities-inner { grid-template-columns: 1fr; }
+    .about-images { height: 300px; }
+    .rooms-grid { grid-template-columns: 1fr; }
+    .room-card:first-child { grid-column: span 1; }
+    .reviews-grid, .pricing-cards { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .rooms-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Hotel <span>Ramvan</span></div>
+  <ul class="nav-links">
+    <li><a href="#rooms">Rooms</a></li>
+    <li><a href="#amenities">Amenities</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#location">Location</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+  </ul>
+  <button class="nav-cta">Book Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Mauranipur · Uttar Pradesh</div>
+    <h1 class="hero-title">Hotel<br><em>Ramvan</em></h1>
+    <p class="hero-sub">Luxury Stay Near Jhansi · 60km from Jhansi · Near Ranipur Fort</p>
+    <div class="hero-rating">
+      <span class="stars">★★★★★</span>
+      <span class="rating-num">4.7</span>
+      <span class="rating-count">474 Google Reviews</span>
+    </div>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">View Rooms & Rates</button>
+      <button class="btn-outline" onclick="document.getElementById('amenities').scrollIntoView({behavior:'smooth'})">Explore Amenities</button>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING BAR -->
+<div class="booking-bar">
+  <div class="bfield">
+    <label>Check-in</label>
+    <input type="date" value="2025-05-27">
+  </div>
+  <div class="bfield">
+    <label>Check-out</label>
+    <input type="date" value="2025-05-28">
+  </div>
+  <div class="bfield">
+    <label>Guests</label>
+    <input type="number" value="2" min="1" max="10">
+  </div>
+  <div class="bfield">
+    <label>Room Type</label>
+    <select style="background:none;border:none;outline:none;color:var(--cream);font-family:'Cormorant Garamond',serif;font-size:1.1rem;width:100%;">
+      <option value="">Premium Room</option>
+      <option value="">Premium + Extra Bed</option>
+    </select>
+  </div>
+  <button class="btn-book">Check Availability</button>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about reveal">
+    <div class="about-images">
+      <div class="about-img1"></div>
+      <div class="about-img2"></div>
+      <div class="about-badge">
+        <span>4.7</span>
+        <span>Rating</span>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-tag">About Us</div>
+      <h2 class="section-title">Where Luxury Meets<br><em>Serenity</em></h2>
+      <p class="section-desc">
+        Hotel Ramvan is one of the finest luxury hotels in Mauranipur, nestled on the Jhansi Road just 60km from Jhansi. We offer a tranquil escape with world-class amenities — including a swimming pool, restaurant, and warm hospitality that keeps our guests coming back.
+      </p>
+      <p class="section-desc" style="margin-top:16px;">
+        Located just 15 minutes from the majestic Ranipur Fort, we are the perfect base to explore the historical wonders of Bundelkhand while enjoying every modern comfort.
+      </p>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-num">474+</div>
+          <div class="stat-label">Guest Reviews</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">4.7</div>
+          <div class="stat-label">Google Rating</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">15<span style="font-size:1.2rem">min</span></div>
+          <div class="stat-label">To Ranipur Fort</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section id="rooms" class="rooms-section">
+  <div class="rooms-header reveal">
+    <div>
+      <div class="section-tag">Accommodations</div>
+      <h2 class="section-title">Our <em>Rooms</em></h2>
+    </div>
+    <p class="section-desc" style="max-width:320px;">Each room is crafted for comfort, elegance, and a restful stay in Mauranipur.</p>
+  </div>
+  <div class="rooms-grid reveal">
+    <div class="room-card">
+      <div class="room-img" style="background-image:url('https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1200&q=80'); aspect-ratio:16/9; height:380px; background-size:cover;"></div>
+      <div class="room-overlay">
+        <div class="room-tag-badge">Most Popular</div>
+        <div class="room-name">Premium Room</div>
+        <div class="room-price">From ₹3,983 / night</div>
+        <div class="room-guests">Sleeps 2 guests · Free cancellation</div>
+      </div>
+    </div>
+    <div class="room-card">
+      <div class="room-img" style="background-image:url('https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800&q=80'); height:380px; background-size:cover;"></div>
+      <div class="room-overlay">
+        <div class="room-name">Premium + Extra Bed</div>
+        <div class="room-price">From ₹4,481 / night</div>
+        <div class="room-guests">Sleeps 3 guests · Extra mattress included</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section id="amenities" class="amenities-section">
+  <div class="amenities-inner reveal">
+    <div>
+      <div class="section-tag">Facilities</div>
+      <h2 class="section-title">Premium<br><em>Amenities</em></h2>
+      <p class="section-desc">Everything you need for a perfect, relaxing stay — right here at Hotel Ramvan.</p>
+      <div class="amenities-grid">
+        <div class="amenity-card">
+          <div class="amenity-icon">🏊</div>
+          <div class="amenity-name">Swimming Pool</div>
+          <div class="amenity-desc">Relax by our sparkling outdoor pool</div>
+        </div>
+        <div class="amenity-card">
+          <div class="amenity-icon">🍽️</div>
+          <div class="amenity-name">Restaurant</div>
+          <div class="amenity-desc">North Indian & local Bundelkhandi cuisine</div>
+        </div>
+        <div class="amenity-card">
+          <div class="amenity-icon">📶</div>
+          <div class="amenity-name">Free Wi-Fi</div>
+          <div class="amenity-desc">High-speed internet throughout the property</div>
+        </div>
+        <div class="amenity-card">
+          <div class="amenity-icon">🅿️</div>
+          <div class="amenity-name">Free Parking</div>
+          <div class="amenity-desc">Ample secure parking for all guests</div>
+        </div>
+        <div class="amenity-card">
+          <div class="amenity-icon">❌</div>
+          <div class="amenity-name">Free Cancellation</div>
+          <div class="amenity-desc">Flexible bookings, no stress</div>
+        </div>
+        <div class="amenity-card">
+          <div class="amenity-icon">🏛️</div>
+          <div class="amenity-name">Heritage Location</div>
+          <div class="amenity-desc">15 min to Ranipur Fort, near Khajuraho</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="amenities-img"></div>
+      <p class="amenities-caption">"A sanctuary of comfort <br>in the heart of Bundelkhand"</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="reviews-section">
+  <div class="reviews-header reveal">
+    <div class="section-tag">Guest Reviews</div>
+    <div class="rating-big">
+      <div class="rating-big-num">4.7</div>
+      <div class="rating-big-info">
+        <div class="rating-big-stars">★★★★★</div>
+        <div class="rating-big-count">474 reviews on Google</div>
+      </div>
+    </div>
+  </div>
+  <div class="reviews-grid reveal">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Food quality was awesome and the staff behaviour and service was very good. Highly recommend to anyone visiting the area."</p>
+      <div class="review-author">— Nitin Garg</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"The menu had a great variety of dishes including North Indian and local specialties. The flavours were authentic and the presentation was lovely."</p>
+      <div class="review-author">— Sangharsh Rao</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★☆</div>
+      <p class="review-text">"Clean rooms, excellent hospitality, and a wonderful location near Ranipur Fort. A great base for exploring Bundelkhand. Will return again!"</p>
+      <div class="review-author">— Verified Guest</div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location" class="location-section">
+  <div class="location-inner reveal">
+    <div>
+      <div class="section-tag">Location</div>
+      <h2 class="section-title">Find Us in<br><em>Mauranipur</em></h2>
+      <p class="section-desc">Ideally situated on the Jhansi Road, we're close to all the major heritage and tourism destinations of Bundelkhand.</p>
+      <div class="nearby-list">
+        <div class="nearby-item">
+          <span class="nearby-name">🏯 Ranipur Fort</span>
+          <span class="nearby-dist">15 min drive</span>
+        </div>
+        <div class="nearby-item">
+          <span class="nearby-name">✈️ Khajuraho Airport</span>
+          <span class="nearby-dist">~45 min drive</span>
+        </div>
+        <div class="nearby-item">
+          <span class="nearby-name">🏙️ Jhansi City</span>
+          <span class="nearby-dist">60 km away</span>
+        </div>
+        <div class="nearby-item">
+          <span class="nearby-name">🏨 Hotel Gaurav, Mauranipur</span>
+          <span class="nearby-dist">4.2 km away</span>
+        </div>
+      </div>
+      <p style="margin-top:24px;color:var(--text-muted);font-size:0.82rem;">📍 Bhakauro, Uttar Pradesh 284205</p>
+      <a href="https://www.hotelramvan.com" target="_blank" style="display:inline-block;margin-top:16px;color:var(--gold);font-size:0.78rem;letter-spacing:0.15em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid rgba(201,168,76,0.3);padding-bottom:2px;">Visit hotelramvan.com ↗</a>
+    </div>
+    <div>
+      <div class="location-map">
+        <div class="map-ripple"></div>
+        <div class="map-ripple"></div>
+        <div class="map-ripple"></div>
+        <div class="map-pin">📍</div>
+      </div>
+      <p style="margin-top:12px;font-size:0.72rem;color:var(--text-muted);text-align:center;letter-spacing:0.12em;text-transform:uppercase;">Bhakauro · Mauranipur · Uttar Pradesh</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="pricing-section">
+  <div class="reveal">
+    <div class="section-tag">Rates</div>
+    <h2 class="section-title">Room <em>Pricing</em></h2>
+    <p class="section-desc">Transparent pricing with free cancellation. Best rates guaranteed on direct booking.</p>
+  </div>
+  <div class="pricing-cards reveal">
+    <div class="price-card">
+      <div class="price-room">Premium Room</div>
+      <div class="price-amount">₹3,983</div>
+      <div class="price-per">per night · 2 guests</div>
+      <ul class="price-features">
+        <li>Comfortable Premium Room</li>
+        <li>Free Cancellation</li>
+        <li>Swimming Pool Access</li>
+        <li>Restaurant Access</li>
+        <li>Free Wi-Fi & Parking</li>
+      </ul>
+      <button class="price-btn outline">Book on MakeMyTrip</button>
+    </div>
+    <div class="price-card featured">
+      <div class="featured-badge">Best Value</div>
+      <div class="price-room">Premium + Extra Bed</div>
+      <div class="price-amount">₹4,481</div>
+      <div class="price-per">per night · 3 guests</div>
+      <ul class="price-features">
+        <li>Premium Room + Extra Mattress</li>
+        <li>Free Cancellation</li>
+        <li>Swimming Pool Access</li>
+        <li>Restaurant Access</li>
+        <li>Free Wi-Fi & Parking</li>
+        <li>Ideal for Families</li>
+      </ul>
+      <button class="price-btn">Book Now</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">Hotel <em>Ramvan</em></div>
+      <p class="footer-tagline">One of the best luxury hotels in Mauranipur, offering world-class comfort near the heritage of Bundelkhand.</p>
+    </div>
+    <div>
+      <div class="footer-heading">Quick Links</div>
+      <ul class="footer-links">
+        <li><a href="#rooms">Rooms</a></li>
+        <li><a href="#amenities">Amenities</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#location">Location</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Book On</div>
+      <ul class="footer-links">
+        <li><a href="#">MakeMyTrip — ₹3,983</a></li>
+        <li><a href="#">Expedia — ₹4,151</a></li>
+        <li><a href="#">EaseMyTrip — ₹4,613</a></li>
+        <li><a href="https://www.hotelramvan.com" target="_blank">Direct — hotelramvan.com</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Contact</div>
+      <ul class="footer-links">
+        <li><a href="#">Bhakauro, UP 284205</a></li>
+        <li><a href="#">60km from Jhansi</a></li>
+        <li><a href="https://www.hotelramvan.com" target="_blank">hotelramvan.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 Hotel Ramvan · Mauranipur, Uttar Pradesh</span>
+    <span class="footer-copy" style="color:var(--gold);">★ 4.7 · 474 Reviews</span>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 100);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
